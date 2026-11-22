@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="512" height="512" role="img" aria-label="Hasta Eğitim Asistanı logosu">
+  <!-- Kapsül + konuşma balonu: ilaç hatırlatma ve soru-yanıt bir arada -->
+  <rect width="32" height="32" rx="9" fill="#8fe0c7"/>
+  <rect x="6" y="9" width="20" height="11" rx="5.5" fill="none" stroke="#0c2a29" stroke-width="2"/>
+  <path d="M16 9H11.5a5.5 5.5 0 0 0 0 11H16z" fill="#0c2a29"/>
+  <path d="M8.6 18.2 7.2 24.4l6.4-4.6z" fill="#0c2a29"/>
+</svg>
