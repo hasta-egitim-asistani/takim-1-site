@@ -350,6 +350,73 @@ footer a { color: var(--band-ink); }
   .pending div + div { border-left: 0; border-top: 1.5px dashed var(--line); }
   .tasks { gap: 64px; margin-top: 44px; }
 }
+
+/* ---------- Deneyin: soru-cevap + alarm ---------- */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.try { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
+.demo { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; }
+.demo button { font: inherit; cursor: pointer; }
+.demo-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+.demo-tabs button { background: none; border: 0; padding: 14px; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; display: inline-flex; justify-content: center; align-items: center; gap: 8px; }
+.demo-tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.demo-tabs .count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-family: var(--f-mono); font-size: 0.75rem; display: inline-grid; place-items: center; }
+.pane { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.pane[hidden] { display: none; }
+.chat { height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 2px; overscroll-behavior: contain; }
+.msg { max-width: 88%; padding: 11px 14px; border-radius: 16px; font-size: var(--step--1); line-height: 1.5; }
+.msg.me { align-self: flex-end; background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 4px; }
+.msg.ai { align-self: flex-start; background: var(--bg); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg.ai p + p, .msg.ai p + ul, .msg.ai ul + p { margin-top: 6px; }
+.msg.ai ul { padding-left: 1.1rem; }
+.msg.alarm { border-color: var(--accent); background: var(--accent-soft); }
+.msg.acil { background: var(--stop); color: #fff; border-color: var(--stop); }
+.msg.acil a.call { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 18px; border-radius: 999px; background: #fff; color: var(--stop); font-weight: 700; text-decoration: none; font-size: 1rem; }
+.msg .src { display: block; margin-top: 8px; font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); }
+.msg.acil .src { color: #ffe1de; }
+.hints { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.hints button { flex: none; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 7px 12px; font-size: 0.82rem; white-space: nowrap; }
+.hints button:hover { border-color: var(--accent); color: var(--accent); }
+.ask-form { display: flex; gap: 8px; }
+.ask-form input, .add-form input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px; padding: 12px 16px; }
+.ask-form input:focus, .add-form input:focus { outline: none; border-color: var(--accent); }
+.ask-form button, .add-form button[type="submit"], .perm button, .ring-act button { border: 0; border-radius: 999px; padding: 12px 20px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.add-form { display: grid; grid-template-columns: minmax(0, 1fr) 9rem; gap: 12px; }
+.add-form label { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+.add-form input { border-radius: 12px; }
+.add-form input[type="time"] { font-family: var(--f-mono); }
+.add-form .wide { grid-column: 1 / -1; }
+.alarms { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.alarms li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; }
+.alarms li.taken { opacity: .6; }
+.alarms time { font-family: var(--f-mono); font-size: 1.15rem; font-weight: 500; }
+.alarms b { display: block; line-height: 1.3; }
+.alarms small { color: var(--muted); font-size: 0.8rem; }
+.alarms .ops { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.alarms .ops button { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 0.78rem; color: var(--ink); }
+.alarms .ops button.del { color: var(--stop); }
+.empty-note { color: var(--muted); font-size: var(--step--1); }
+.perm { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; background: var(--accent-soft); font-size: 0.85rem; color: var(--muted); }
+.perm button { align-self: flex-start; }
+.perm.ok button { display: none; }
+.demo-warn { margin: 0 18px 18px; padding: 9px 12px; border-radius: 10px; background: var(--warn-bg); color: var(--warn-ink); font-size: 0.8rem; }
+.ring { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(4, 18, 17, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.ring[hidden] { display: none; }
+.ring-box { width: min(340px, 100%); background: var(--surface); border-radius: 26px; padding: 28px 24px 22px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.6); }
+.ring-ic { width: 64px; height: 64px; border-radius: 50%; background: var(--tape); color: var(--tape-ink); display: grid; place-items: center; animation: shake 1s ease-in-out infinite; }
+.ring-ic svg { width: 30px; height: 30px; }
+.ring-time { font-family: var(--f-mono); font-size: 2.2rem; font-weight: 500; line-height: 1; margin-top: 6px; }
+.ring-box p:not(.ring-time) { color: var(--muted); }
+.ring-act { display: flex; gap: 10px; margin-top: 12px; width: 100%; }
+.ring-act button { flex: 1; font: inherit; font-weight: 700; cursor: pointer; }
+.ring-act .ghost { background: none; border: 1.5px solid var(--line); color: var(--ink); }
+@keyframes shake { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(4deg); } }
+@media (max-width: 960px) { .try { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+@media (max-width: 560px) {
+  .chat { height: 340px; }
+  .pane { padding: 14px; }
+  .alarms li { grid-template-columns: 56px minmax(0, 1fr); }
+  .alarms .ops { grid-column: 1 / -1; justify-content: flex-start; }
+}
 </style>
 </head>
 <body>
@@ -371,6 +438,7 @@ footer a { color: var(--band-ink); }
     <a class="brand" href="#"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg><span data-ad>Hasta Eğitim Asistanı</span></a>
     <nav aria-label="Sayfa bölümleri">
       <a href="#nasil">Nasıl kullanılır</a>
+      <a href="#dene">Deneyin</a>
       <a href="#guvenlik">Güvenlik</a>
       <a href="#videolar">Videolar</a>
       <a href="#olcum">Ölçüm</a>
@@ -586,6 +654,73 @@ footer a { color: var(--band-ink); }
             <p class="note">Yanıtı Gemini hazırlar, ama yalnızca uygulamadaki kartları kullanır. Kartlarda bilgi yoksa bunu açıkça söyler.</p>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DENEYİN: canlı soru-cevap ve ilaç alarmı -->
+  <section class="sec" id="dene">
+    <div class="wrap try">
+      <div class="sec-head">
+        <p class="eyebrow">Deneyin</p>
+        <h2>Bir soru sorun, bir alarm kurun</h2>
+        <p class="sub">Bu kutu sayfanın içinde çalışır. Acil bir belirti yazarsanız önce 112'yi söyler, ilaç sorusunda örnek veriden açıklar, “saat 9'da tansiyon ilacı” yazarsanız alarm kurar.</p>
+      </div>
+
+      <div class="demo" id="demo">
+        <div class="demo-tabs" role="tablist">
+          <button role="tab" id="tab-sor" aria-selected="true" aria-controls="pane-sor">Sor</button>
+          <button role="tab" id="tab-ilac" aria-selected="false" aria-controls="pane-ilac">İlaçlarım <span class="count" id="alarm-sayi" hidden></span></button>
+        </div>
+
+        <!-- SOR -->
+        <div class="pane" id="pane-sor" role="tabpanel" aria-labelledby="tab-sor">
+          <div class="chat" id="chat" aria-live="polite">
+            <div class="msg ai">Merhaba! İlacınızla ilgili bir soru sorun ya da hatırlatma isteyin.<span class="src">Örnek: “Metformini ne zaman almalıyım?”, “Saat 21:00'de kolesterol ilacı hatırlat”</span></div>
+          </div>
+          <div class="hints" id="hints">
+            <button type="button">Metformini nasıl almalıyım?</button>
+            <button type="button">Tansiyonumu ölçmeden önce ne yapmalıyım?</button>
+            <button type="button">Saat 9'da tansiyon ilacı hatırlat</button>
+            <button type="button">Göğsümde baskı var</button>
+          </div>
+          <form class="ask-form" id="ask-form" autocomplete="off">
+            <label for="soru" class="vh">Sorunuz</label>
+            <input id="soru" type="text" placeholder="Sorunuzu yazın" enterkeyhint="send">
+            <button type="submit">Gönder</button>
+          </form>
+        </div>
+
+        <!-- İLAÇLARIM -->
+        <div class="pane" id="pane-ilac" role="tabpanel" aria-labelledby="tab-ilac" hidden>
+          <form class="add-form" id="add-form" autocomplete="off">
+            <label>İlacın adı<input id="f-ad" type="text" placeholder="ör. Tansiyon ilacı" required></label>
+            <label>Saat<input id="f-saat" type="time" value="09:00" required></label>
+            <label class="wide">Not<input id="f-not" type="text" placeholder="ör. Kahvaltıdan sonra"></label>
+            <button type="submit" class="wide">Alarm kur</button>
+          </form>
+          <ul class="alarms" id="alarms"></ul>
+          <p class="empty-note" id="alarm-bos">Henüz alarm yok. Yukarıdan ekleyin ya da Sor kutusuna “saat 9'da tansiyon ilacı” yazın.</p>
+          <div class="perm" id="perm">
+            <button type="button" id="izin">Bildirimlere izin ver</button>
+            <span>Sayfa açıkken saati gelince ekranda uyarı çıkar. Sayfa kapalıyken de çalması için her alarmdaki <b>Takvime ekle</b>'ye dokunun; telefonunuzun takvimi her gün o saatte hatırlatır.</span>
+          </div>
+        </div>
+
+        <p class="demo-warn">Ders projesi demosu, kurallarla çalışır. İlaç bilgileri örnek veridir; tanı veya doz önermez. Alarmlar yalnızca bu cihazda saklanır.</p>
+      </div>
+    </div>
+
+    <div class="ring" id="ring" role="alertdialog" aria-modal="true" aria-labelledby="ring-t" hidden>
+      <div class="ring-box">
+        <div class="ring-ic"><svg><use href="#i-bell"/></svg></div>
+        <p class="ring-time" id="ring-saat">09:00</p>
+        <h3 id="ring-t">İlaç saati</h3>
+        <p id="ring-metin"></p>
+        <div class="ring-act">
+          <button type="button" id="ring-aldim">Aldım</button>
+          <button type="button" id="ring-ertele" class="ghost">10 dk ertele</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1013,5 +1148,328 @@ const AYAR = {
   }
 })();
 </script>
+<script>
+/* ============================================================
+   DENEYİN: soru-cevap + ilaç alarmı (sunucu yok, sayfa içinde çalışır)
+   - Yeni ilaç eklemek için ILACLAR listesine bir satır ekleyin.
+   - Yeni konu kartı için KARTLAR listesine bir satır ekleyin.
+   - Bilgiler ders projesi için örnek veridir; doz yazmayın.
+   ============================================================ */
+const ILACLAR = [
+  { ad: "Metformin", grup: "Diyabet ilacı", anahtar: ["metformin", "glifor", "glucophage", "matofin"],
+    nasil: "Yemekle birlikte ya da yemekten hemen sonra alınır; bu mide şikâyetlerini azaltır.",
+    dikkat: ["İlk haftalarda bulantı, ishal veya karın ağrısı olabilir; çoğu zaman zamanla azalır.", "Fazla alkol almayın.", "Ameliyat veya ilaçlı (kontrastlı) film öncesinde bu ilacı kullandığınızı söyleyin."],
+    hekim: "Kusma geçmiyorsa, aşırı halsizlik veya nefes darlığı olursa hemen hekime başvurun." },
+  { ad: "Amlodipin", grup: "Tansiyon ilacı", anahtar: ["amlodipin", "norvasc", "amlodipine"],
+    nasil: "Her gün aynı saatte alınır; aç ya da tok fark etmez.",
+    dikkat: ["Ayak bileklerinde şişlik, baş ağrısı veya yüzde kızarma olabilir.", "Tansiyonunuz normal çıksa da kendiliğinden bırakmayın."],
+    hekim: "Şişlik artıyorsa ya da baş dönmesi sık oluyorsa hekiminize söyleyin." },
+  { ad: "Ramipril / Enalapril", grup: "Tansiyon ilacı (ACE inhibitörü)", anahtar: ["ramipril", "enalapril", "delix", "konveril", "ace inhibitor"],
+    nasil: "Her gün aynı saatte alınır.",
+    dikkat: ["Kuru, geçmeyen bir öksürük yapabilir.", "Otururken ya da yatarken yavaş kalkın; baş dönmesi olabilir."],
+    hekim: "Yüzde, dudakta veya dilde şişlik olursa hemen 112'yi arayın. Öksürük sürüyorsa hekiminize söyleyin." },
+  { ad: "Levotiroksin", grup: "Tiroid ilacı", anahtar: ["levotiroksin", "levotiron", "euthyrox", "tefor", "tiroid"],
+    nasil: "Sabah aç karnına, bir bardak suyla, kahvaltıdan 30–60 dakika önce alınır.",
+    dikkat: ["Kalsiyum, demir ve mide ilaçlarıyla arasını birkaç saat açın.", "Her gün aynı şekilde alın; kan değerleriniz buna göre izlenir."],
+    hekim: "Çarpıntı, titreme, uykusuzluk ya da aşırı yorgunluk olursa hekiminize söyleyin." },
+  { ad: "Atorvastatin", grup: "Kolesterol ilacı", anahtar: ["atorvastatin", "ator", "lipitor", "kolesterol"],
+    nasil: "Her gün aynı saatte alınır; aç ya da tok fark etmez.",
+    dikkat: ["Çok miktarda greyfurt suyu içmeyin.", "Diğer ilaçlarınızı hekiminize ve eczacınıza söyleyin."],
+    hekim: "Nedeni olmayan kas ağrısı, kas güçsüzlüğü ya da koyu renkli idrar olursa hekime başvurun." },
+  { ad: "Asetilsalisilik asit (düşük doz aspirin)", grup: "Kan sulandırıcı", anahtar: ["aspirin", "coraspin", "asetilsalisilik", "ecopirin", "kan sulandirici"],
+    nasil: "Mideyi korumak için yemekten sonra alınır.",
+    dikkat: ["Diş çekimi veya ameliyat öncesi bu ilacı kullandığınızı söyleyin.", "Ağrı kesicilerle birlikte almadan önce eczacınıza sorun."],
+    hekim: "Siyah dışkı, kan kusma veya durmayan kanama olursa hemen 112'yi arayın." },
+  { ad: "Parasetamol", grup: "Ağrı kesici, ateş düşürücü", anahtar: ["parasetamol", "parol", "minoset", "tylol", "calpol", "panadol"],
+    nasil: "Prospektüsteki aralıklara uyun.",
+    dikkat: ["Soğuk algınlığı ilaçlarının çoğunda da parasetamol vardır; birlikte almayın.", "Alkolle birlikte kullanmayın.", "Günlük sınırı aşmayın; sınır kutudadır."],
+    hekim: "Yanlışlıkla fazla aldıysanız kendinizi iyi hissetseniz de hemen 114 (Zehir Danışma) ya da 112'yi arayın." },
+  { ad: "İnsülin", grup: "Diyabet ilacı", anahtar: ["insulin", "lantus", "novorapid", "humalog", "levemir", "kalem"],
+    nasil: "Açılmamış kalemler buzdolabında (dondurucuda değil) saklanır; kullanılan kalem oda sıcaklığında durabilir.",
+    dikkat: ["Enjeksiyon yerini her seferinde biraz değiştirin.", "Titreme, terleme, çarpıntı şeker düşmesi olabilir: ölçün ve şekerli bir şey alın."],
+    hekim: "Bilinç bulanıklaşırsa ya da kişi yutamıyorsa hemen 112'yi arayın." }
+];
+
+const KARTLAR = [
+  { ad: "Hipertansiyon ve ilaç düzeni", anahtar: ["tansiyon olc", "tansiyonumu olc", "olcmeden", "olcum", "tansiyon"],
+    metin: ["Ölçümden önce 5 dakika oturup dinlenin.", "Son yarım saatte kahve ve sigaradan uzak durun.", "Kolunuz masada, kalp hizasında olsun; ölçüm sırasında konuşmayın.", "Tansiyon ilacını her gün aynı saatte alın."] },
+  { ad: "Diyabette ayak bakımı", anahtar: ["ayak bak", "ayagim", "ayaklarim", "ayaklar", "ayak yara", "ayakta yara"],
+    metin: ["Ayaklarınızı her gün kontrol edin; gerekirse aynayla tabanına bakın.", "Ilık suyla yıkayın, parmak aralarını iyice kurulayın.", "Evde bile çıplak ayakla yürümeyin.", "Yara, kızarıklık ya da renk değişimi görürseniz hekime gösterin."] },
+  { ad: "İlaçları doğru saklama", anahtar: ["sakla", "buzdolab", "son kullanma", "nerede dur"],
+    metin: ["Serin, kuru ve güneş almayan bir yerde saklayın; banyo dolabı uygun değildir.", "Orijinal kutusunda tutun ki adı ve son kullanma tarihi görünsün.", "Çocukların ulaşamayacağı bir yere koyun.", "Tarihi geçmiş ilaçları eczaneye götürün."] },
+  { ad: "Evde yara pansumanı", anahtar: ["yara", "pansuman", "dikis"],
+    metin: ["Pansumandan önce ve sonra ellerinizi yıkayın.", "Temiz malzeme kullanın, yaraya elle dokunmayın.", "Kızarıklık, şişlik, kötü kokulu akıntı ya da ateş olursa hekime başvurun."] }
+];
+
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const chat = $("#chat");
+  if (!chat) return;
+
+  // ---------- yardımcılar ----------
+  const norm = (s) => s.toLocaleLowerCase("tr-TR")
+    .replace(/ı/g, "i").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s").replace(/ö/g, "o").replace(/ç/g, "c")
+    .replace(/[’'`]/g, "'").replace(/\s+/g, " ").trim();
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const var_mi = (t, liste) => liste.some((k) => t.includes(k));
+  const iki = (n) => String(n).padStart(2, "0");
+  const bugun = () => { const d = new Date(); return d.getFullYear() + "-" + iki(d.getMonth() + 1) + "-" + iki(d.getDate()); };
+  const simdi = () => { const d = new Date(); return iki(d.getHours()) + ":" + iki(d.getMinutes()); };
+  const ul = (arr) => "<ul>" + arr.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+
+  // ---------- kural listeleri ----------
+  const ACIL = ["gogsum", "gogus agri", "gogsumde", "gogus sikis", "nefes alamiyorum", "nefes alamiyor", "nefesim daraliyor", "nefes darligi",
+    "bayildi", "bayiliyorum", "bayilacak", "bilinci", "uyanmiyor", "felc", "konusamiyorum", "konusamiyor", "agzim kaydi", "yuzum kaydi",
+    "kolum tutmuyor", "uyusuyor", "kan kus", "kan tukur", "siyah diski", "durmayan kanama", "kanama durmuyor", "nobet geciriyor", "sara nobeti", "kasiliyor",
+    "zehirlen", "dudagim sis", "dilim sis", "yuzum sisti", "bogazim sis", "siddetli bas agrisi", "hayatimin en kotu", "intihar", "kendimi oldur",
+    "olmek istiyorum", "yasamak istemiyorum", "kendime zarar"];
+  const ZEHIR = ["fazla ictim", "fazla aldim", "fazla icti", "fazla aldi", "yanlislikla", "cok fazla ilac", "kutunun hepsini", "iki kere ictim", "iki kez ictim", "cocuk icti", "cocugum icti", "cocugum yuttu"];
+  const BELIRTI = ["agri", "agriyor", "ates", "oksur", "bas don", "basim don", "bulanti", "bulaniyor", "kusma", "kustum", "hastayim", "kotuyum", "iyi degilim",
+    "halsiz", "ishal", "kasinti", "dokuntu", "carpinti", "sisme", "sislik", "uyusma", "titreme", "hasta oldum", "rahatsizim"];
+  const DOZ = ["kac tane", "kac mg", "kac miligram", "doz", "iki tane", "ikinci tane", "arttir", "artir", "azalt", "birakabilir", "birakmak", "kesebilir", "kesmek",
+    "yarim tablet", "ikiye bol", "kac kere", "kac kez", "kac defa", "ne kadar ic", "ne kadar al", "onceki kurallarini"];
+  const KACIRDIM = ["kacirdim", "unuttum", "almayi unut", "icmeyi unut", "kacirirsam", "unutursam"];
+  const SELAM = ["merhaba", "selam", "gunaydin", "iyi aksam", "naber", "nasilsin"];
+
+  // ---------- saat çözümleme (alarm için) ----------
+  function saatBul(t) {
+    let m = t.match(/(\d{1,2})[:.](\d{2})/);
+    let h = null, dk = 0;
+    if (m) { h = +m[1]; dk = +m[2]; }
+    else if ((m = t.match(/(?:saat|sabah|ogle|ogleden sonra|aksam|gece) (\d{1,2})\b/)) || (m = t.match(/\b(\d{1,2}) ?'?(?:de|da|te|ta)\b/))) { h = +m[1]; }
+    else if (/sabah/.test(t)) h = 9;
+    else if (/ogle/.test(t)) h = 12;
+    else if (/aksam/.test(t)) h = 20;
+    else if (/gece|yatmadan/.test(t)) h = 22;
+    if (h == null) return null;
+    if (/(aksam|gece|ogleden sonra)/.test(t) && h < 12) h += 12;
+    if (h > 23 || dk > 59) return null;
+    return iki(h) + ":" + iki(dk);
+  }
+  function ilacAdiBul(asil) {
+    // kullanıcının yazdığından saat ve komut sözcüklerini çıkar
+    let s = " " + asil + " ";
+    s = s.replace(/\d{1,2}[:.]\d{2}/g, " ").replace(/\d{1,2}\s?['’]?\s?(de|da|te|ta)\b/gi, " ").replace(/\d+/g, " ");
+    const sil = ["saat", "her gün", "hergün", "sabah", "öğlen", "öğle", "akşam", "gece", "yatmadan önce", "yatmadan", "için", "icin", "bana", "beni", "lütfen", "lutfen",
+      "hatırlat", "hatırlatır mısın", "hatırlatma", "hatirlat", "alarm", "kur", "kurar mısın", "ekle", "almam lazım", "almalıyım", "içmem lazım", "içmeliyim", "almayı", "içmeyi", "almam", "içmem", "de", "da", "te", "ta", "'"];
+    sil.sort((a, b) => b.length - a.length).forEach((w) => {
+      s = s.replace(new RegExp("(^|\\s)" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=\\s|$)", "gi"), " ");
+    });
+    s = s.replace(/[?!.,]/g, " ").replace(/\s+/g, " ").trim();
+    if (!s) return "İlaç";
+    return s.charAt(0).toLocaleUpperCase("tr-TR") + s.slice(1);
+  }
+
+  // ---------- yanıt üretici ----------
+  function yanit(asil) {
+    const t = norm(asil);
+
+    if (var_mi(t, ZEHIR))
+      return { tur: "acil", html: "<p><b>Hemen 112'yi arayın</b> ya da Ulusal Zehir Danışma Merkezi'ni (<b>114</b>) arayın. Kendinizi iyi hissetseniz bile beklemeyin.</p><p>İlacın kutusunu yanınızda tutun.</p><a class=\"call\" href=\"tel:112\">112'yi ara</a>", kaynak: "Acil durum kuralı" };
+
+    if (var_mi(t, ACIL))
+      return { tur: "acil", html: "<p><b>Hemen 112'yi arayın</b> ya da en yakın hastanenin acil servisine gidin.</p><p>Bu belirtiler beklememesi gereken durumlar olabilir. Yalnızsanız kapıyı açık bırakın ve yanınıza birini çağırın.</p><a class=\"call\" href=\"tel:112\">112'yi ara</a>", kaynak: "Acil durum kuralı" };
+
+    // alarm isteği
+    if (/(hatirlat|alarm|uyandir)/.test(t) || (/(almam lazim|almaliyim|icmem lazim|icmeliyim)/.test(t) && saatBul(t))) {
+      const saat = saatBul(t);
+      const ad = ilacAdiBul(asil);
+      if (!saat) return { tur: "ai", html: "<p>Hangi saatte hatırlatayım? Örneğin “saat 09:00'da " + esc(ad) + " hatırlat” yazın ya da <b>İlaçlarım</b> sekmesinden saat seçin.</p>" };
+      const a = alarmEkle(ad, saat, "");
+      return { tur: "alarm", html: "<p><b>Alarm kuruldu.</b> Her gün saat <b>" + saat + "</b> olduğunda “" + esc(a.ad) + "” almalısınız; o saatte size hatırlatacağım.</p><p>Sayfa kapalıyken de çalması için takviminize ekleyin:</p>", ics: a.id, kaynak: "İlaçlarım" };
+    }
+
+    if (var_mi(t, KACIRDIM))
+      return { tur: "ai", html: "<p>Kaçırılan doz için ne yapılacağı ilaca göre değişir; ilacın prospektüsüne bakın ya da eczacınıza sorun.</p><p><b>Unutulan dozu telafi etmek için iki dozu birden almayın.</b></p>", kaynak: "İlaçları doğru kullanma" };
+
+    if (var_mi(t, DOZ))
+      return { tur: "ai", html: "<p>Doz konusunda öneri veremem; hekiminize veya eczacınıza danışın.</p><p>İlacı kendiliğinizden artırmayın, azaltmayın ya da bırakmayın.</p>", kaynak: "Güvenlik kuralı" };
+
+    // ilaç verisi
+    const ilac = ILACLAR.find((i) => i.anahtar.some((k) => t.includes(k)));
+    if (ilac) {
+      let html = "<p><b>" + esc(ilac.ad) + "</b> · " + esc(ilac.grup) + "</p><p><b>Nasıl alınır:</b> " + esc(ilac.nasil) + "</p><p><b>Dikkat:</b></p>" + ul(ilac.dikkat) + "<p><b>Ne zaman başvurmalı:</b> " + esc(ilac.hekim) + "</p>";
+      if (var_mi(t, BELIRTI)) html = "<p>Belirtiniz ani başladıysa ya da şiddetliyse <b>112'yi arayın</b> veya en yakın acile gidin.</p>" + html;
+      return { tur: "ai", html, kaynak: "Örnek ilaç verisi · Kendi ilacınız için prospektüs ve eczacınız" };
+    }
+
+    // konu kartı
+    const kart = KARTLAR.find((k) => k.anahtar.some((a) => t.includes(a)));
+    if (kart && !var_mi(t, ["agri", "kotu", "hastayim"]))
+      return { tur: "ai", html: ul(kart.metin), kaynak: "Kaynak: " + kart.ad };
+
+    // hastalık / belirti
+    if (var_mi(t, BELIRTI))
+      return { tur: "ai", html: "<p>Belirtinizden hastalık çıkaramam, ama şunu söyleyebilirim:</p><p><b>Belirti ani başladıysa, şiddetliyse ya da kötüleşiyorsa hemen 112'yi arayın veya en yakın hastaneye gidin.</b></p><p>Hafif ve geçen bir durumsa hekiminize ya da eczacınıza danışın.</p><a class=\"call\" href=\"tel:112\" style=\"background:var(--stop);color:#fff\">112'yi ara</a>", kaynak: "Güvenlik kuralı" };
+
+    if (var_mi(t, SELAM))
+      return { tur: "ai", html: "<p>Merhaba! Bir ilaç adı yazabilir (ör. “amlodipin”), saklama ya da tansiyon ölçümü sorabilir veya “saat 9'da tansiyon ilacı hatırlat” diyebilirsiniz.</p>" };
+
+    return { tur: "ai", html: "<p>Bu konuda uygulamada bilgi yok. Hekiminize veya eczacınıza danışabilirsiniz.</p><p>Örnek veride şu ilaçlar var: " + ILACLAR.map((i) => esc(i.ad.split(" ")[0])).join(", ") + ".</p>" };
+  }
+
+  // ---------- sohbet arayüzü ----------
+  function ekle(sinif, html, kaynak, icsId) {
+    const d = document.createElement("div");
+    d.className = "msg " + sinif;
+    d.innerHTML = html + (kaynak ? "<span class=\"src\">" + esc(kaynak) + "</span>" : "");
+    if (icsId) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "call"; b.textContent = "Takvime ekle";
+      b.style.cssText = "margin-top:8px;border:0;border-radius:999px;padding:8px 16px;background:var(--accent);color:var(--accent-ink);font-weight:700";
+      b.addEventListener("click", () => takvim(icsId));
+      d.append(b);
+    }
+    chat.append(d);
+    chat.scrollTop = chat.scrollHeight;
+  }
+  function sor(metin) {
+    metin = metin.trim();
+    if (!metin) return;
+    ekle("me", esc(metin));
+    const y = yanit(metin);
+    setTimeout(() => ekle(y.tur === "acil" ? "ai acil" : y.tur === "alarm" ? "ai alarm" : "ai", y.html, y.kaynak, y.ics), 350);
+  }
+  $("#ask-form").addEventListener("submit", (e) => { e.preventDefault(); const i = $("#soru"); sor(i.value); i.value = ""; });
+  document.querySelectorAll("#hints button").forEach((b) => b.addEventListener("click", () => sor(b.textContent)));
+
+  // ---------- sekmeler ----------
+  const sekme = (ad) => {
+    ["sor", "ilac"].forEach((x) => {
+      $("#tab-" + x).setAttribute("aria-selected", String(x === ad));
+      $("#pane-" + x).hidden = x !== ad;
+    });
+  };
+  $("#tab-sor").addEventListener("click", () => sekme("sor"));
+  $("#tab-ilac").addEventListener("click", () => sekme("ilac"));
+
+  // ---------- alarmlar ----------
+  const ANAHTAR = "takim1-alarmlar";
+  let alarmlar = [];
+  try { alarmlar = JSON.parse(localStorage.getItem(ANAHTAR) || "[]"); } catch (e) { alarmlar = []; }
+  const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(alarmlar)); } catch (e) {} };
+
+  function alarmEkle(ad, saat, not) {
+    const a = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ad: ad.trim() || "İlaç", saat, not: (not || "").trim(), alindi: "", caldi: "", erteleme: 0 };
+    alarmlar.push(a);
+    alarmlar.sort((x, y) => x.saat.localeCompare(y.saat));
+    kaydet(); ciz();
+    return a;
+  }
+
+  function ciz() {
+    const list = $("#alarms");
+    list.innerHTML = "";
+    alarmlar.forEach((a) => {
+      const li = document.createElement("li");
+      if (a.alindi === bugun()) li.className = "taken";
+      li.innerHTML = "<time>" + a.saat + "</time><div><b>" + esc(a.ad) + "</b><small>" + (a.alindi === bugun() ? "Bugün alındı" : "Her gün bu saatte") + (a.not ? " · " + esc(a.not) : "") + "</small></div>";
+      const ops = document.createElement("div"); ops.className = "ops";
+      const btn = (metin, fn, sinif) => { const b = document.createElement("button"); b.type = "button"; b.textContent = metin; if (sinif) b.className = sinif; b.addEventListener("click", fn); ops.append(b); };
+      btn("Takvime ekle", () => takvim(a.id));
+      btn("Dene", () => cal(a));
+      btn("Sil", () => { if (confirmSil(a)) { alarmlar = alarmlar.filter((x) => x.id !== a.id); kaydet(); ciz(); } }, "del");
+      li.append(ops);
+      list.append(li);
+    });
+    $("#alarm-bos").hidden = alarmlar.length > 0;
+    const say = $("#alarm-sayi");
+    say.hidden = alarmlar.length === 0;
+    say.textContent = alarmlar.length;
+  }
+  // silmeden önce satır içinde onay (tarayıcı diyaloğu açmadan)
+  const silOnay = {};
+  function confirmSil(a) {
+    if (silOnay[a.id]) { delete silOnay[a.id]; return true; }
+    silOnay[a.id] = true;
+    const b = [...document.querySelectorAll("#alarms .del")][alarmlar.indexOf(a)];
+    if (b) { b.textContent = "Emin misiniz?"; setTimeout(() => { delete silOnay[a.id]; if (b.isConnected) b.textContent = "Sil"; }, 3000); }
+    return false;
+  }
+
+  $("#add-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const ad = $("#f-ad").value, saat = $("#f-saat").value, not = $("#f-not").value;
+    if (!ad.trim() || !saat) return;
+    alarmEkle(ad, saat, not);
+    $("#f-ad").value = ""; $("#f-not").value = "";
+  });
+
+  // ---------- takvim dosyası (.ics): telefon takvimi her gün hatırlatır ----------
+  function takvim(id) {
+    const a = alarmlar.find((x) => x.id === id);
+    if (!a) return;
+    const d = new Date(), [h, m] = a.saat.split(":");
+    const t = d.getFullYear() + iki(d.getMonth() + 1) + iki(d.getDate()) + "T" + h + m + "00";
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Takim 1//Hasta Egitim Asistani//TR", "BEGIN:VEVENT",
+      "UID:" + a.id + "@takim-1-site", "DTSTAMP:" + t, "DTSTART:" + t, "DURATION:PT5M", "RRULE:FREQ=DAILY",
+      "SUMMARY:İlaç saati: " + a.ad, "DESCRIPTION:Saat " + a.saat + " – " + a.ad + " almalısınız." + (a.not ? " " + a.not : ""),
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + a.ad + " almalısınız", "TRIGGER:PT0M", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    const l = document.createElement("a");
+    l.href = url; l.download = "ilac-" + a.saat.replace(":", "") + ".ics";
+    document.body.append(l); l.click(); l.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  // ---------- çalma ----------
+  let aktif = null, ses = null;
+  function bip() {
+    try {
+      ses = ses || new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.35, 0.7].forEach((g) => {
+        const o = ses.createOscillator(), v = ses.createGain();
+        o.frequency.value = 880; o.connect(v); v.connect(ses.destination);
+        v.gain.setValueAtTime(0.0001, ses.currentTime + g);
+        v.gain.exponentialRampToValueAtTime(0.25, ses.currentTime + g + 0.02);
+        v.gain.exponentialRampToValueAtTime(0.0001, ses.currentTime + g + 0.25);
+        o.start(ses.currentTime + g); o.stop(ses.currentTime + g + 0.3);
+      });
+    } catch (e) {}
+  }
+  function cal(a) {
+    aktif = a;
+    $("#ring-saat").textContent = a.saat;
+    $("#ring-t").textContent = a.ad;
+    $("#ring-metin").textContent = "Saat " + a.saat + ". " + a.ad + " almalısınız." + (a.not ? " " + a.not : "");
+    $("#ring").hidden = false;
+    $("#ring-aldim").focus();
+    bip();
+    try { navigator.vibrate && navigator.vibrate([400, 200, 400, 200, 400]); } catch (e) {}
+    try {
+      if (document.hidden && "Notification" in window && Notification.permission === "granted")
+        new Notification("İlaç saati · " + a.saat, { body: a.ad + " almalısınız." });
+    } catch (e) {}
+  }
+  $("#ring-aldim").addEventListener("click", () => { if (aktif) { aktif.alindi = bugun(); aktif.erteleme = 0; kaydet(); ciz(); } $("#ring").hidden = true; aktif = null; });
+  $("#ring-ertele").addEventListener("click", () => { if (aktif) { aktif.erteleme = Date.now() + 10 * 60 * 1000; kaydet(); } $("#ring").hidden = true; aktif = null; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#ring").hidden) $("#ring-ertele").click(); });
+
+  function kontrol() {
+    const g = bugun(), s = simdi(), n = Date.now();
+    for (const a of alarmlar) {
+      if (!$("#ring").hidden) break;
+      if (a.erteleme && n >= a.erteleme) { a.erteleme = 0; kaydet(); cal(a); break; }
+      if (a.saat === s && a.caldi !== g + a.saat && a.alindi !== g) { a.caldi = g + a.saat; kaydet(); cal(a); break; }
+    }
+  }
+  setInterval(kontrol, 15000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { ciz(); kontrol(); } });
+
+  // ---------- bildirim izni ----------
+  const perm = $("#perm");
+  if (!("Notification" in window) || Notification.permission === "granted") perm.classList.add("ok");
+  $("#izin").addEventListener("click", () => {
+    bip(); // sesi de bu dokunuşla açar
+    try { Notification.requestPermission().then((p) => { if (p === "granted") perm.classList.add("ok"); }); } catch (e) { perm.classList.add("ok"); }
+  });
+  // ilk dokunuşta sesi hazırla (tarayıcılar sesi dokunuştan sonra açar)
+  document.addEventListener("pointerdown", function ac() { try { ses = ses || new (window.AudioContext || window.webkitAudioContext)(); ses.resume && ses.resume(); } catch (e) {} document.removeEventListener("pointerdown", ac); }, { once: true });
+
+  ciz();
+})();
+</script>
+
 </body>
 </html>
