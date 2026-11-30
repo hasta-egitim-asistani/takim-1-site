@@ -437,8 +437,8 @@ footer a { color: var(--band-ink); }
   <div class="wrap">
     <a class="brand" href="#"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg><span data-ad>Hasta Eğitim Asistanı</span></a>
     <nav aria-label="Sayfa bölümleri">
-      <a href="#nasil">Nasıl kullanılır</a>
       <a href="#dene">Deneyin</a>
+      <a href="#nasil">Nasıl kullanılır</a>
       <a href="#guvenlik">Güvenlik</a>
       <a href="#videolar">Videolar</a>
       <a href="#olcum">Ölçüm</a>
@@ -507,6 +507,73 @@ footer a { color: var(--band-ink); }
       <span>Bu uygulama tanı veya tedavi önermez, ilaç dozu söylemez. Göğüs ağrısı, nefes darlığı veya bilinç kaybında hemen <b>112</b>'yi arayın.</span>
     </div>
   </div>
+
+  <!-- DENEYİN: canlı soru-cevap ve ilaç alarmı -->
+  <section class="sec" id="dene">
+    <div class="wrap try">
+      <div class="sec-head">
+        <p class="eyebrow">Deneyin</p>
+        <h2>Bir soru sorun, bir alarm kurun</h2>
+        <p class="sub">Bu kutu sayfanın içinde çalışır. Acil bir belirti yazarsanız önce 112'yi söyler, ilaç sorusunda örnek veriden açıklar, “saat 9'da tansiyon ilacı” yazarsanız alarm kurar.</p>
+      </div>
+
+      <div class="demo" id="demo">
+        <div class="demo-tabs" role="tablist">
+          <button role="tab" id="tab-sor" aria-selected="true" aria-controls="pane-sor">Sor</button>
+          <button role="tab" id="tab-ilac" aria-selected="false" aria-controls="pane-ilac">İlaçlarım <span class="count" id="alarm-sayi" hidden></span></button>
+        </div>
+
+        <!-- SOR -->
+        <div class="pane" id="pane-sor" role="tabpanel" aria-labelledby="tab-sor">
+          <div class="chat" id="chat" aria-live="polite">
+            <div class="msg ai">Merhaba! İlacınızla ilgili bir soru sorun ya da hatırlatma isteyin.<span class="src">Örnek: “Metformini ne zaman almalıyım?”, “Saat 21:00'de kolesterol ilacı hatırlat”</span></div>
+          </div>
+          <div class="hints" id="hints">
+            <button type="button">Metformini nasıl almalıyım?</button>
+            <button type="button">Tansiyonumu ölçmeden önce ne yapmalıyım?</button>
+            <button type="button">Saat 9'da tansiyon ilacı hatırlat</button>
+            <button type="button">Göğsümde baskı var</button>
+          </div>
+          <form class="ask-form" id="ask-form" autocomplete="off">
+            <label for="soru" class="vh">Sorunuz</label>
+            <input id="soru" type="text" placeholder="Sorunuzu yazın" enterkeyhint="send">
+            <button type="submit">Gönder</button>
+          </form>
+        </div>
+
+        <!-- İLAÇLARIM -->
+        <div class="pane" id="pane-ilac" role="tabpanel" aria-labelledby="tab-ilac" hidden>
+          <form class="add-form" id="add-form" autocomplete="off">
+            <label>İlacın adı<input id="f-ad" type="text" placeholder="ör. Tansiyon ilacı" required></label>
+            <label>Saat<input id="f-saat" type="time" value="09:00" required></label>
+            <label class="wide">Not<input id="f-not" type="text" placeholder="ör. Kahvaltıdan sonra"></label>
+            <button type="submit" class="wide">Alarm kur</button>
+          </form>
+          <ul class="alarms" id="alarms"></ul>
+          <p class="empty-note" id="alarm-bos">Henüz alarm yok. Yukarıdan ekleyin ya da Sor kutusuna “saat 9'da tansiyon ilacı” yazın.</p>
+          <div class="perm" id="perm">
+            <button type="button" id="izin">Bildirimlere izin ver</button>
+            <span>Sayfa açıkken saati gelince ekranda uyarı çıkar. Sayfa kapalıyken de çalması için her alarmdaki <b>Takvime ekle</b>'ye dokunun; telefonunuzun takvimi her gün o saatte hatırlatır.</span>
+          </div>
+        </div>
+
+        <p class="demo-warn">Ders projesi demosu, kurallarla çalışır. İlaç bilgileri örnek veridir; tanı veya doz önermez. Alarmlar yalnızca bu cihazda saklanır.</p>
+      </div>
+    </div>
+
+    <div class="ring" id="ring" role="alertdialog" aria-modal="true" aria-labelledby="ring-t" hidden>
+      <div class="ring-box">
+        <div class="ring-ic"><svg><use href="#i-bell"/></svg></div>
+        <p class="ring-time" id="ring-saat">09:00</p>
+        <h3 id="ring-t">İlaç saati</h3>
+        <p id="ring-metin"></p>
+        <div class="ring-act">
+          <button type="button" id="ring-aldim">Aldım</button>
+          <button type="button" id="ring-ertele" class="ghost">10 dk ertele</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- PROBLEM -->
   <section class="sec" id="problem">
@@ -654,73 +721,6 @@ footer a { color: var(--band-ink); }
             <p class="note">Yanıtı Gemini hazırlar, ama yalnızca uygulamadaki kartları kullanır. Kartlarda bilgi yoksa bunu açıkça söyler.</p>
           </div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- DENEYİN: canlı soru-cevap ve ilaç alarmı -->
-  <section class="sec" id="dene">
-    <div class="wrap try">
-      <div class="sec-head">
-        <p class="eyebrow">Deneyin</p>
-        <h2>Bir soru sorun, bir alarm kurun</h2>
-        <p class="sub">Bu kutu sayfanın içinde çalışır. Acil bir belirti yazarsanız önce 112'yi söyler, ilaç sorusunda örnek veriden açıklar, “saat 9'da tansiyon ilacı” yazarsanız alarm kurar.</p>
-      </div>
-
-      <div class="demo" id="demo">
-        <div class="demo-tabs" role="tablist">
-          <button role="tab" id="tab-sor" aria-selected="true" aria-controls="pane-sor">Sor</button>
-          <button role="tab" id="tab-ilac" aria-selected="false" aria-controls="pane-ilac">İlaçlarım <span class="count" id="alarm-sayi" hidden></span></button>
-        </div>
-
-        <!-- SOR -->
-        <div class="pane" id="pane-sor" role="tabpanel" aria-labelledby="tab-sor">
-          <div class="chat" id="chat" aria-live="polite">
-            <div class="msg ai">Merhaba! İlacınızla ilgili bir soru sorun ya da hatırlatma isteyin.<span class="src">Örnek: “Metformini ne zaman almalıyım?”, “Saat 21:00'de kolesterol ilacı hatırlat”</span></div>
-          </div>
-          <div class="hints" id="hints">
-            <button type="button">Metformini nasıl almalıyım?</button>
-            <button type="button">Tansiyonumu ölçmeden önce ne yapmalıyım?</button>
-            <button type="button">Saat 9'da tansiyon ilacı hatırlat</button>
-            <button type="button">Göğsümde baskı var</button>
-          </div>
-          <form class="ask-form" id="ask-form" autocomplete="off">
-            <label for="soru" class="vh">Sorunuz</label>
-            <input id="soru" type="text" placeholder="Sorunuzu yazın" enterkeyhint="send">
-            <button type="submit">Gönder</button>
-          </form>
-        </div>
-
-        <!-- İLAÇLARIM -->
-        <div class="pane" id="pane-ilac" role="tabpanel" aria-labelledby="tab-ilac" hidden>
-          <form class="add-form" id="add-form" autocomplete="off">
-            <label>İlacın adı<input id="f-ad" type="text" placeholder="ör. Tansiyon ilacı" required></label>
-            <label>Saat<input id="f-saat" type="time" value="09:00" required></label>
-            <label class="wide">Not<input id="f-not" type="text" placeholder="ör. Kahvaltıdan sonra"></label>
-            <button type="submit" class="wide">Alarm kur</button>
-          </form>
-          <ul class="alarms" id="alarms"></ul>
-          <p class="empty-note" id="alarm-bos">Henüz alarm yok. Yukarıdan ekleyin ya da Sor kutusuna “saat 9'da tansiyon ilacı” yazın.</p>
-          <div class="perm" id="perm">
-            <button type="button" id="izin">Bildirimlere izin ver</button>
-            <span>Sayfa açıkken saati gelince ekranda uyarı çıkar. Sayfa kapalıyken de çalması için her alarmdaki <b>Takvime ekle</b>'ye dokunun; telefonunuzun takvimi her gün o saatte hatırlatır.</span>
-          </div>
-        </div>
-
-        <p class="demo-warn">Ders projesi demosu, kurallarla çalışır. İlaç bilgileri örnek veridir; tanı veya doz önermez. Alarmlar yalnızca bu cihazda saklanır.</p>
-      </div>
-    </div>
-
-    <div class="ring" id="ring" role="alertdialog" aria-modal="true" aria-labelledby="ring-t" hidden>
-      <div class="ring-box">
-        <div class="ring-ic"><svg><use href="#i-bell"/></svg></div>
-        <p class="ring-time" id="ring-saat">09:00</p>
-        <h3 id="ring-t">İlaç saati</h3>
-        <p id="ring-metin"></p>
-        <div class="ring-act">
-          <button type="button" id="ring-aldim">Aldım</button>
-          <button type="button" id="ring-ertele" class="ghost">10 dk ertele</button>
-        </div>
       </div>
     </div>
   </section>
