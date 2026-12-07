@@ -240,7 +240,8 @@ ul, ol { margin: 0; }
 .frame { position: relative; width: 100%; max-width: 100%; border-radius: 18px; overflow: hidden; background: var(--band); }
 .frame.tall { aspect-ratio: 9 / 16; }
 .frame.wide { aspect-ratio: 16 / 9; }
-.frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.frame video { object-fit: contain; background: #000; }
+.frame iframe, .frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .frame .empty { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; color: var(--band-ink); }
 .frame .empty .play { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--band-line); display: grid; place-items: center; color: var(--band-muted); }
 .frame .empty .play svg { width: 16px; height: 16px; margin-left: 2px; }
@@ -842,9 +843,10 @@ footer a { color: var(--band-ink); }
 /* ============================================================
    HER HAFTA YALNIZCA BU BÖLÜMÜ DEĞİŞTİRİN
    - Link henüz yoksa "" (boş) bırakın; düğme "Yakında" görünür.
-   - Video kimliği: youtu.be/ABC123 linkinde ABC123 kısmı.
+   - Video: YouTube kimliği (youtu.be/ABC123 linkinde ABC123 kısmı)
+     ya da repoya yüklenen .mp4 dosyasının adı (ör. "Tanitim_videosu.mp4").
    - Ölçüm puanları 13. haftada gelir; o zamana kadar null kalsın.
-   - Ekran görüntüleri: ekran-1.png, ekran-2.png, ekran-3.png
+   - Ekran görüntüleri: ekran-1.jpg, ekran-2.jpg, ekran-3.jpg
      dosyalarını repoya yükleyince telefon maketlerinin içine kendiliğinden girer.
    ============================================================ */
 const AYAR = {
@@ -858,9 +860,9 @@ const AYAR = {
   },
 
   videolar: {
-    short1: "",       // 11. hafta
-    short2: "",       // 12. hafta
-    tanitim: ""       // 14. hafta
+    short1: "Short1_Evde_ilac_hatasi.mp4",  // 11. hafta
+    short2: "",                             // 12. hafta
+    tanitim: "Tanitim_videosu.mp4"          // 14. hafta
   },
 
   olcum: {
@@ -939,7 +941,13 @@ const AYAR = {
   // Videolar
   document.querySelectorAll("[data-video]").forEach((box) => {
     const id = (AYAR.videolar[box.dataset.video] || "").trim();
-    if (id) {
+    if (/\.mp4$/i.test(id)) {
+      const v = el("video", { src: id, controls: "", playsinline: "", preload: "metadata",
+        title: box.parentElement.querySelector("b").textContent });
+      if (box.dataset.video === "tanitim") v.setAttribute("poster", "tanitim-kapak.jpg");
+      else v.src = id + "#t=0.5"; // kapak yoksa ilk kareyi göster
+      box.append(v);
+    } else if (id) {
       box.append(el("iframe", {
         src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id),
         title: box.parentElement.querySelector("b").textContent,
