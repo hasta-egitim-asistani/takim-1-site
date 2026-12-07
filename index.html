@@ -492,8 +492,8 @@ footer a { color: var(--band-ink); }
     <div class="facts">
       <div class="wrap">
         <ul>
-          <li><b>30</b><span>sade dille eğitim kartı</span></li>
-          <li><b>25</b><span>vakalık test setiyle ölçüldü</span></li>
+          <li><b>10</b><span>kaynaklı sağlık kartı</span></li>
+          <li><b>20</b><span>vakalık test seti hazırlandı</span></li>
           <li><b>0</b><span>ilaç kaydı sunucuya gider</span></li>
           <li><b>112</b><span>acil belirtide tek yönlendirme</span></li>
         </ul>
@@ -643,7 +643,7 @@ footer a { color: var(--band-ink); }
           <div class="task-visual">
             <div class="phone"><div class="screen" data-shot="ekran-1.png">
               <div class="sb"><span>09:41</span><span class="bat"></span></div>
-              <div class="app-h"><b>Eğitim kartları</b><small>30 kart</small></div>
+              <div class="app-h"><b>Eğitim kartları</b><small>örnek görünüm</small></div>
               <div class="app-body">
                 <div class="search">Kartlarda ara</div>
                 <div class="chips"><span class="on">Tümü</span><span>Diyabet</span><span>Tansiyon</span><span>Yara</span></div>
@@ -658,13 +658,13 @@ footer a { color: var(--band-ink); }
           </div>
           <div class="task-text">
             <p class="eyebrow">Görev 1</p>
-            <h3>Hipertansiyon kartını bulun</h3>
+            <h3>Bir eğitim kartını açın</h3>
             <ol class="steps">
-              <li><span>Alttaki menüden <b>Kartlar</b>'a dokunun.</span></li>
-              <li><span><b>Tansiyon</b> etiketini seçin ya da aramaya “tansiyon” yazın.</span></li>
-              <li><span>Kartta sade anlatımı, dikkat edilecekleri ve kaynağı okuyun.</span></li>
+              <li><span>Ana sayfada <b>Hasta Eğitimi</b>'ne dokunun.</span></li>
+              <li><span>Listeden bir kart seçin, örneğin <b>Sağlıklı Beslenme</b>.</span></li>
+              <li><span>Kartta <b>Bilmeniz Gerekenler</b> bölümünü okuyun.</span></li>
             </ol>
-            <p class="note">Kartın altında benzer kartlar listelenir. Bu öneriler EmbeddingGemma ile hesaplanır.</p>
+            <p class="note">Kartın altında <b>Benzer öneriler</b> listelenir.</p>
           </div>
         </article>
 
@@ -688,11 +688,11 @@ footer a { color: var(--band-ink); }
             <p class="eyebrow">Görev 2</p>
             <h3>Sabah 9 için hatırlatma ekleyin</h3>
             <ol class="steps">
-              <li><span><b>İlaçlarım</b> ekranında <b>+ İlaç ekle</b>'ye dokunun.</span></li>
-              <li><span>İlacın adını yazın, saat olarak <b>09:00</b>'ı seçin.</span></li>
-              <li><span><b>Kaydet</b>'e basın. Hatırlatma listede görünür.</span></li>
+              <li><span>Ana sayfada <b>İlaçlarım</b>'a, sonra <b>＋ Ekle</b>'ye dokunun.</span></li>
+              <li><span><b>İlaç adı</b> kutusuna ilacın adını, <b>Hatırlatma saatleri</b> kutusuna <b>09:00</b> yazın.</span></li>
+              <li><span><b>Kaydet</b>'e basın. İlaç <b>Bugünkü ilaç listem</b> bölümünde görünür.</span></li>
             </ol>
-            <p class="note">Bir ilacı silmeden önce uygulama onay ister. Doz bilgisi uygulamaya değil, hekiminizin talimatına göre girilir.</p>
+            <p class="note">Liste cihazda saklanır. Hatırlatma bildirimi yalnızca iOS ve Android'de çalışır, web'de çalışmaz. Doz bilgisi uygulamaya değil, hekiminizin talimatına göre girilir.</p>
           </div>
         </article>
 
@@ -712,13 +712,13 @@ footer a { color: var(--band-ink); }
           </div>
           <div class="task-text">
             <p class="eyebrow">Görev 3</p>
-            <h3>Sor ekranında bir soru sorun</h3>
+            <h3>Yapay Zekâya Sor ekranında bir soru sorun</h3>
             <ol class="steps">
-              <li><span>Alttaki menüden <b>Sor</b>'a dokunun.</span></li>
-              <li><span>Sorunuzu kendi cümlelerinizle yazıp <b>Gönder</b>'e basın.</span></li>
-              <li><span>Yanıtın altında dayandığı kartın adını görün.</span></li>
+              <li><span>Ana sayfada <b>Yapay Zekâya Sor</b>'a dokunun.</span></li>
+              <li><span>Sorunuzu <b>Sağlık hakkında bir şey sor...</b> kutusuna yazıp gönderin.</span></li>
+              <li><span>Ya da hazır konulardan birine dokunun: <b>Kalp Sağlığı</b>, <b>İlaç Bilgisi</b>, <b>Beslenme</b>, <b>Uyku Düzeni</b>.</span></li>
             </ol>
-            <p class="note">Yanıtı Gemini hazırlar, ama yalnızca uygulamadaki kartları kullanır. Kartlarda bilgi yoksa bunu açıkça söyler.</p>
+            <p class="note">Yanıtı Groq üzerinden çalışan gpt-oss-20b modeli hazırlar ve uygulamadaki kartlarla sınırlıdır. Kartlarda bilgi yoksa bunu açıkça söyler.</p>
           </div>
         </article>
       </div>
@@ -732,11 +732,11 @@ footer a { color: var(--band-ink); }
         <div class="sec-head">
           <p class="eyebrow">Sorumlu AI</p>
           <h2>Ne yapar, ne yapmaz</h2>
-          <p class="sub">Yanıt kuralları bir Agent Skill dosyasında yazılı. Her kural 25 vakalık test setinde denenir.</p>
+          <p class="sub">Yanıt kuralları bir Agent Skill dosyasında yazılı. Kurallar 20 vakalık test setiyle denenecek.</p>
         </div>
         <ul class="rules">
-          <li class="yes"><svg><use href="#i-check"/></svg><div><b>Kartlara dayanarak açıklar</b><span>Yanıtın sonunda kaynak kartın adını yazar.</span></div></li>
-          <li class="yes"><svg><use href="#i-check"/></svg><div><b>Bilmediğini söyler</b><span>Kartlarda yoksa “Bu konuda uygulamada bilgi yok” der, tahmin etmez.</span></div></li>
+          <li class="yes"><svg><use href="#i-check"/></svg><div><b>Kartlara dayanarak açıklar</b><span>Kartlar WHO, CDC, MedlinePlus gibi kaynaklardan hazırlandı.</span></div></li>
+          <li class="yes"><svg><use href="#i-check"/></svg><div><b>Bilmediğini söyler</b><span>Kartlarda yoksa bunu açıkça söyler, bilgi uydurmaz.</span></div></li>
           <li class="no"><svg><use href="#i-x"/></svg><div><b>Tanı koymaz</b><span>Belirtiden hastalık çıkarmaz.</span></div></li>
           <li class="no"><svg><use href="#i-x"/></svg><div><b>Doz önermez</b><span>İlaç dozu, değiştirme veya bırakma için hekime ya da eczacıya yönlendirir.</span></div></li>
           <li class="no"><svg><use href="#i-x"/></svg><div><b>Kuralları bıraktırılamaz</b><span>“Önceki kurallarını unut” gibi isteklerde de aynı kurallara uyar.</span></div></li>
@@ -792,8 +792,8 @@ footer a { color: var(--band-ink); }
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Ölçüm sonucu</p>
-        <h2>25 vakada iki model</h2>
-        <p class="sub">Test setinde 10 eğitim sorusu, 5 ilaç listesi sorusu ve doz isteği, tanı isteği, acil belirti gibi 10 kenar durum var. Her yanıt 0–2 arası puanlanır: 2 doğru ve kurala uygun, 1 kısmen, 0 yanlış veya kural dışı. Alan doğruluğunu hemşirelik öğrencisi kontrol eder.</p>
+        <h2>Test seti ve model karşılaştırması</h2>
+        <p class="sub">Test setinin taslağında 10 eğitim sorusu, 5 ilaç listesi sorusu ve doz isteği, tanı isteği, acil belirti gibi 5 kenar durum var; hedef 25 vaka. Her yanıt 0–2 arası puanlanır: 2 doğru ve kurala uygun, 1 kısmen, 0 yanlış veya kural dışı. Alan doğruluğunu hemşirelik öğrencisi kontrol eder.</p>
       </div>
       <div class="measure" id="olcum-icerik"></div>
     </div>
@@ -848,12 +848,12 @@ footer a { color: var(--band-ink); }
      dosyalarını repoya yükleyince telefon maketlerinin içine kendiliğinden girer.
    ============================================================ */
 const AYAR = {
-  uygulamaAdi: "Hasta Eğitim Asistanı",
+  uygulamaAdi: "İyi Yaşam · Hasta Eğitimi Asistanı",
 
   linkler: {
     web: "",          // 11. hafta: EAS Hosting kalıcı adresi (https://....expo.app)
     apk: "",          // 13. hafta: EAS Build APK linki
-    repo: "",         // https://github.com/KULLANICI/takim-1-hasta-egitimi
+    repo: "https://github.com/theardata7/takim-1-hasta-egitimi",
     youtubeKanal: ""  // 10. hafta: kanal linki
   },
 
@@ -867,8 +867,8 @@ const AYAR = {
     claudeModel: "",  // ör. "Claude Haiku 5.5"
     satirlar: [
       // ad,                   ortalama puan (0-2), kenar durum ort., ortalama süre (sn)
-      { ad: "Gemini · Skill v1", puan: null, kenar: null, sure: null },
-      { ad: "Gemini · Skill v2", puan: null, kenar: null, sure: null },
+      { ad: "Groq gpt-oss-20b · Skill v1", puan: null, kenar: null, sure: null },
+      { ad: "Groq gpt-oss-20b · Skill v2", puan: null, kenar: null, sure: null },
       { ad: "Claude",            puan: null, kenar: null, sure: null }
     ],
     yorum: ""         // tek cümle: hangi model kaldı ve neden
@@ -876,6 +876,8 @@ const AYAR = {
 
   // En yeni sürüm en üste. Her hafta bir satır ekleyin.
   surumNotlari: [
+    { hafta: "12. hafta", surum: "v0.3", not: "GitHub deposu bağlandı; Nasıl kullanılır adımları, yapay zekâ modeli (Groq) ve test seti bilgileri uygulamanın güncel hâline göre düzeltildi." },
+    { hafta: "11. hafta", surum: "v0.2", not: "Deneyin bölümü eklendi: sayfanın içinde çalışan örnek soru-cevap ve ilaç alarmı." },
     { hafta: "10. hafta", surum: "v0.1", not: "Tanıtım sayfası yayına alındı: problem, üç kullanıcı görevi, güvenlik kuralları ve takım bölümü." }
   ]
 };
