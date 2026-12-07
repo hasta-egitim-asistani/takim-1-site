@@ -641,7 +641,7 @@ footer a { color: var(--band-ink); }
       <div class="tasks">
         <article class="task">
           <div class="task-visual">
-            <div class="phone"><div class="screen" data-shot="ekran-1.png">
+            <div class="phone"><div class="screen" data-shot="ekran-1.jpg">
               <div class="sb"><span>09:41</span><span class="bat"></span></div>
               <div class="app-h"><b>Eğitim kartları</b><small>örnek görünüm</small></div>
               <div class="app-body">
@@ -670,7 +670,7 @@ footer a { color: var(--band-ink); }
 
         <article class="task">
           <div class="task-visual">
-            <div class="phone"><div class="screen" data-shot="ekran-2.png">
+            <div class="phone"><div class="screen" data-shot="ekran-2.jpg">
               <div class="sb"><span>09:41</span><span class="bat"></span></div>
               <div class="app-h"><b>İlaç ekle</b><small>Vazgeç</small></div>
               <div class="app-body">
@@ -698,7 +698,7 @@ footer a { color: var(--band-ink); }
 
         <article class="task">
           <div class="task-visual">
-            <div class="phone"><div class="screen" data-shot="ekran-3.png">
+            <div class="phone"><div class="screen" data-shot="ekran-3.jpg">
               <div class="sb"><span>09:41</span><span class="bat"></span></div>
               <div class="app-h"><b>Sor</b><small>Kartlara dayanır</small></div>
               <div class="app-body" style="justify-content:flex-end">
@@ -718,7 +718,7 @@ footer a { color: var(--band-ink); }
               <li><span>Sorunuzu <b>Sağlık hakkında bir şey sor...</b> kutusuna yazıp gönderin.</span></li>
               <li><span>Ya da hazır konulardan birine dokunun: <b>Kalp Sağlığı</b>, <b>İlaç Bilgisi</b>, <b>Beslenme</b>, <b>Uyku Düzeni</b>.</span></li>
             </ol>
-            <p class="note">Yanıtı Groq üzerinden çalışan gpt-oss-20b modeli hazırlar ve uygulamadaki kartlarla sınırlıdır. Kartlarda bilgi yoksa bunu açıkça söyler.</p>
+            <p class="note">Yanıtı Gemini hazırlar ve uygulamadaki kartlarla sınırlıdır. Kartlarda bilgi yoksa bunu açıkça söyler.</p>
           </div>
         </article>
       </div>
@@ -851,7 +851,7 @@ const AYAR = {
   uygulamaAdi: "İyi Yaşam · Hasta Eğitimi Asistanı",
 
   linkler: {
-    web: "",          // 11. hafta: EAS Hosting kalıcı adresi (https://....expo.app)
+    web: "https://theardatas-team-uygulama--iyi-yasam.expo.app",
     apk: "",          // 13. hafta: EAS Build APK linki
     repo: "https://github.com/theardata7/takim-1-hasta-egitimi",
     youtubeKanal: ""  // 10. hafta: kanal linki
@@ -867,8 +867,8 @@ const AYAR = {
     claudeModel: "",  // ör. "Claude Haiku 5.5"
     satirlar: [
       // ad,                   ortalama puan (0-2), kenar durum ort., ortalama süre (sn)
-      { ad: "Groq gpt-oss-20b · Skill v1", puan: null, kenar: null, sure: null },
-      { ad: "Groq gpt-oss-20b · Skill v2", puan: null, kenar: null, sure: null },
+      { ad: "Gemini · Skill v1", puan: null, kenar: null, sure: null },
+      { ad: "Gemini · Skill v2", puan: null, kenar: null, sure: null },
       { ad: "Claude",            puan: null, kenar: null, sure: null }
     ],
     yorum: ""         // tek cümle: hangi model kaldı ve neden
@@ -876,7 +876,8 @@ const AYAR = {
 
   // En yeni sürüm en üste. Her hafta bir satır ekleyin.
   surumNotlari: [
-    { hafta: "12. hafta", surum: "v0.3", not: "GitHub deposu bağlandı; Nasıl kullanılır adımları, yapay zekâ modeli (Groq) ve test seti bilgileri uygulamanın güncel hâline göre düzeltildi." },
+    { hafta: "13. hafta", surum: "v0.4", not: "Uygulamayı aç düğmesi canlı web uygulamasına bağlandı; Nasıl kullanılır bölümüne uygulamadan alınmış 3 ekran görüntüsü eklendi." },
+    { hafta: "12. hafta", surum: "v0.3", not: "GitHub deposu bağlandı; Nasıl kullanılır adımları, yapay zekâ ve test seti bilgileri uygulamanın güncel hâline göre düzeltildi." },
     { hafta: "11. hafta", surum: "v0.2", not: "Deneyin bölümü eklendi: sayfanın içinde çalışan örnek soru-cevap ve ilaç alarmı." },
     { hafta: "10. hafta", surum: "v0.1", not: "Tanıtım sayfası yayına alındı: problem, üç kullanıcı görevi, güvenlik kuralları ve takım bölümü." }
   ]
